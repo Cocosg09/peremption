@@ -9,7 +9,7 @@
 
 [![Télécharger](https://img.shields.io/github/v/release/Cocosg09/peremption?label=T%C3%A9l%C3%A9charger&style=for-the-badge&color=e5372b&logo=googlechrome&logoColor=white)](https://github.com/Cocosg09/peremption/releases/latest)
 
-<img src="docs/hero.svg" width="100%" alt="La fenêtre qui demande combien de temps garder les fichiers téléchargés">
+<img src="docs/hero.svg" width="100%" alt="La fenêtre qui annonce la date de mise à la corbeille des fichiers téléchargés">
 
 </div>
 
@@ -28,9 +28,9 @@ L'étape 4 installe le relais vers la corbeille, à laquelle Chrome ne donne pas
 
 ## Utilisation
 
-- À la fin d'un téléchargement, choisis une durée : 1 heure, 1 jour, 1 semaine, 1 mois, un nombre de jours (60 maximum) ou toujours.
-- Sans réponse, le fichier est conservé.
-- L'icône de l'extension permet de changer une durée et de trier les anciens téléchargements.
+- Chaque téléchargement est gardé 1 semaine, puis part à la corbeille. Une petite fenêtre l'annonce et se ferme seule.
+- **Modifier la durée** permet de choisir : 1 heure, 1 jour, 1 semaine, 1 mois, un nombre de jours (60 maximum) ou toujours.
+- L'icône de l'extension permet de régler la durée par défaut (ou « Me demander à chaque fois »), de changer une date et de trier les anciens téléchargements.
 
 ## Limites
 

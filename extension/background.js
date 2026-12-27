@@ -1,5 +1,7 @@
 // Chaque téléchargement suivi a sa propre clé "d:<id>" dans storage.local :
-//   { id, filename, size, status: 'pending'|'scheduled'|'kept'|'trashed'|'lost', expiresAt, warned }
+//   { id, filename, size, status: 'pending'|'scheduled'|'kept'|'trashed'|'lost', expiresAt, warned, fresh }
+// fresh : durée par défaut tout juste appliquée, à annoncer dans la petite fenêtre.
+// Le réglage "defaultDays" vaut un nombre de jours, ou 'ask' pour demander à chaque fois.
 const DAY = 86400000;
 const key = (id) => `d:${id}`;
 const baseName = (path) => path.split(/[\\/]/).pop();
@@ -26,13 +28,18 @@ function notify(title, message) {
   return chrome.notifications.create({ type: 'basic', iconUrl: 'icons/128.png', title, message });
 }
 
+const promptUrl = chrome.runtime.getURL('page.html?mode=prompt');
+async function promptTab() {
+  const [tab] = await chrome.runtime.getContexts({ contextTypes: ['TAB'], documentUrls: [promptUrl] });
+  return tab;
+}
+
 async function openPrompt() {
-  const url = chrome.runtime.getURL('page.html?mode=prompt');
-  const [tab] = await chrome.runtime.getContexts({ contextTypes: ['TAB'], documentUrls: [url] });
+  const tab = await promptTab();
   if (tab) {
     await chrome.windows.update(tab.windowId, { focused: true });
   } else {
-    await chrome.windows.create({ url, type: 'popup', width: 480, height: 440, focused: true });
+    await chrome.windows.create({ url: promptUrl, type: 'popup', width: 480, height: 440, focused: true });
   }
 }
 
@@ -43,9 +50,18 @@ async function onComplete(id) {
   // sans cela, on supprimerait le nouveau.
   const replaced = (await records()).filter((r) => r.id !== id && r.filename === item.filename);
   await chrome.storage.local.remove(replaced.map((r) => key(r.id)));
-  await chrome.storage.local.set({
-    [key(id)]: { id, filename: item.filename, size: item.fileSize, status: 'pending' },
-  });
+  const { defaultDays = 7 } = await chrome.storage.local.get('defaultDays');
+  const base = { id, filename: item.filename, size: item.fileSize };
+  const record = defaultDays === 'ask'
+    ? { ...base, status: 'pending' }
+    : { ...base, status: 'scheduled', duration: defaultDays * DAY, expiresAt: Date.now() + defaultDays * DAY, fresh: true };
+  // Sans fenêtre ouverte, les annonces précédentes ont été vues : ne montrer que ce fichier.
+  if (!(await promptTab())) {
+    for (const { fresh, ...r } of await records()) {
+      if (fresh) await chrome.storage.local.set({ [key(r.id)]: r });
+    }
+  }
+  await chrome.storage.local.set({ [key(id)]: record });
   await openPrompt();
 }
 
