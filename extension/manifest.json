@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Péremption",
   "description": "Demande combien de temps garder chaque téléchargement, puis met le fichier à la corbeille à l'échéance.",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "minimum_chrome_version": "120",
   "permissions": [
     "downloads",

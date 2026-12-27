@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Bienvenue dans Péremption</title>
+<link rel="icon" href="icons/32.png">
+<link rel="stylesheet" href="welcome.css">
+</head>
+<body>
+<main>
+  <img src="icons/128.png" width="96" height="96" alt="">
+  <h1>Dernière étape : la corbeille</h1>
+  <p>Péremption demande combien de temps garder chaque téléchargement, puis l'envoie à la corbeille du Mac. Chrome n'y donne pas accès aux extensions : il faut installer un petit relais, une seule fois.</p>
+  <p id="notMac" role="alert" hidden>Ce relais n'existe que pour macOS 15 ou plus récent. Sur cet ordinateur, l'extension ne peut supprimer aucun fichier.</p>
+  <div id="setup">
+    <ol>
+      <li>
+        <p>Copiez cette commande.</p>
+        <div class="command"><code id="command"></code><button id="copy">Copier</button></div>
+      </li>
+      <li><p>Ouvrez l'application <strong>Terminal</strong>, collez la commande et appuyez sur Entrée.</p></li>
+      <li>
+        <p>Revenez ici pour vérifier.</p>
+        <button id="check" class="primary">Vérifier</button>
+        <p id="result" role="status"></p>
+      </li>
+    </ol>
+    <p class="note">La commande télécharge <a id="source" target="_blank" rel="noreferrer">ce script, que vous pouvez lire avant</a>. Il ajoute deux fichiers dans votre dossier Bibliothèque, sans mot de passe administrateur. À la première mise à la corbeille, macOS peut demander l'accès au dossier Téléchargements.</p>
+  </div>
+  <p class="note">Sans le relais, aucun fichier n'est supprimé. Vous retrouverez l'extension derrière l'icône en forme de puzzle de Chrome.</p>
+</main>
+<script src="welcome.js"></script>
+</body>
+</html>

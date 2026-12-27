@@ -113,7 +113,10 @@ async function start() {
   await updateBadge();
 }
 
-chrome.runtime.onInstalled.addListener(start);
+chrome.runtime.onInstalled.addListener(({ reason }) => {
+  if (reason === 'install') chrome.tabs.create({ url: 'welcome.html' });
+  start();
+});
 chrome.runtime.onStartup.addListener(start);
 chrome.alarms.onAlarm.addListener(() => serial(sweep));
 chrome.storage.onChanged.addListener(() => updateBadge());

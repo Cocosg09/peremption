@@ -27,3 +27,4 @@ button:disabled { opacity: .45; cursor: default; }
 input { accent-color: var(--accent); font: inherit; }
 #days { width: 62px; padding: 4px; }
 form { display: flex; gap: 8px; align-items: center; }
+#error a { color: inherit; }

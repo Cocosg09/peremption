@@ -22,7 +22,7 @@ Il faut Google Chrome et macOS 15 ou plus récent.
 1. Télécharge le `.zip` de la [dernière version](https://github.com/Cocosg09/peremption/releases/latest) et décompresse-le dans un dossier que tu gardes : Chrome charge l'extension depuis cet emplacement.
 2. Ouvre `chrome://extensions` et active le **Mode développeur**, en haut à droite.
 3. Clique sur **Charger l'extension non empaquetée** et choisis le dossier `peremption`.
-4. Dans le Terminal, tape `bash` suivi d'une espace, glisse-y le fichier `installer-corbeille.command` du dossier, puis appuie sur Entrée.
+4. Une page d'accueil s'ouvre : copie la commande affichée, colle-la dans le Terminal, puis clique sur **Vérifier**.
 
 L'étape 4 installe le relais vers la corbeille, à laquelle Chrome ne donne pas accès. Sans lui, les fichiers expirés sont conservés.
 
@@ -52,10 +52,10 @@ Rien n'est collecté ni envoyé : les dates restent dans Chrome, sur ton Mac.
 
 ## Désinstallation
 
-Supprime l'extension dans `chrome://extensions`, puis le relais :
+Supprime l'extension dans `chrome://extensions`, puis le relais, installé par [installer-corbeille.sh](installer-corbeille.sh) :
 
 ```bash
-rm -r ~/Library/Application\ Support/Peremption ~/Library/Application\ Support/Google/Chrome/NativeMessagingHosts/ovh.corentinsg.corbeille.json
+curl -fsSL https://raw.githubusercontent.com/Cocosg09/peremption/v1.2.0/installer-corbeille.sh | bash -s -- --desinstaller
 ```
 
 ## Licence

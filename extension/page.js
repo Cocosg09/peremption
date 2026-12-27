@@ -69,7 +69,7 @@ async function render() {
   $('hint').textContent = items.length ? hint : empty;
   const { trashError } = await chrome.storage.local.get('trashError');
   $('error').hidden = !trashError || tab !== 'scheduled';
-  $('error').textContent = `La mise à la corbeille a échoué, les fichiers expirés sont conservés. Lancez « installer-corbeille.command » si ce n'est pas déjà fait. Détail : ${trashError}`;
+  $('errorText').textContent = `La mise à la corbeille a échoué, les fichiers expirés sont conservés. Détail : ${trashError}`;
   $('allRow').hidden = items.length < 2;
   $('bar').hidden = !items.length;
   document.querySelectorAll('nav button').forEach((b) => b.toggleAttribute('aria-current', b.dataset.tab === tab));
