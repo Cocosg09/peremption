@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Péremption",
+  "description": "Demande combien de temps garder chaque téléchargement, puis met le fichier à la corbeille à l'échéance.",
+  "version": "1.1.0",
+  "minimum_chrome_version": "120",
+  "permissions": [
+    "downloads",
+    "storage",
+    "alarms",
+    "notifications",
+    "nativeMessaging"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "page.html",
+    "default_title": "Mes téléchargements"
+  },
+  "icons": {
+    "128": "icon.png"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArNDEp3tpeBBisVmgwQb0P36Z9PFFqp596o2240eqJfzlHt/BMUw6XB4TPtRdjLnQMr0SODJOnb1+IvrGQx59se6GWPIgLfnuIlJkHH8Ouh+Q+nfCoYrweCpmf+3IpeA449eWqt+9QcOQg19zvCG/A2XW/KVWo7ap14dviJYfgl90+UYhgG6IaNzVa5ZqxaOY+Lo1OXlefuCWcGgrMoEWl7dP3kNCXtSjc7AeHnFv91AzO0/lmYNZbg+1QY8Go/wQdquwV8SK8TYmF0REEbJqXNbgrLCvMvlpF47wbfgZTSilS5zTr5lQItE8hT/LPfBAxvcuJv9B5OjAjr8BYeYqwQIDAQAB"
+}
