@@ -18,12 +18,12 @@ function serial(task) {
 
 async function updateBadge() {
   const n = (await records()).filter((r) => r.status === 'pending').length;
-  await chrome.action.setBadgeBackgroundColor({ color: '#b3400e' });
+  await chrome.action.setBadgeBackgroundColor({ color: '#1f2937' });
   await chrome.action.setBadgeText({ text: n ? String(n) : '' });
 }
 
 function notify(title, message) {
-  return chrome.notifications.create({ type: 'basic', iconUrl: 'icon.png', title, message });
+  return chrome.notifications.create({ type: 'basic', iconUrl: 'icons/128.png', title, message });
 }
 
 async function openPrompt() {
