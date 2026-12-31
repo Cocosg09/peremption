@@ -40,7 +40,7 @@ L'étape 4 installe le relais vers la corbeille, à laquelle Chrome ne donne pas
 
 ## Dépannage
 
-**« La mise à la corbeille a échoué »** : avant la 1.3.1, le relais était bloqué par macOS sans demande d'autorisation. Installe la dernière version, puis relance la commande de la page d'accueil. Si tu as refusé l'accès, active **Péremption** dans Réglages Système > Confidentialité et sécurité > Fichiers et dossiers.
+**« La mise à la corbeille a échoué »** : avant la 1.3.2, le relais était bloqué par macOS sans demande d'autorisation. Installe la dernière version, puis relance la commande de la page d'accueil. Si tu as refusé l'accès, active **Péremption** dans Réglages Système > Confidentialité et sécurité > Fichiers et dossiers.
 
 ## Confidentialité
 
@@ -59,7 +59,7 @@ Rien n'est collecté ni envoyé : les dates restent dans Chrome, sur ton Mac.
 Supprime l'extension dans `chrome://extensions`, puis le relais, installé par [installer-corbeille.sh](installer-corbeille.sh) :
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Cocosg09/peremption/v1.3.1/installer-corbeille.sh | bash -s -- --desinstaller
+curl -fsSL https://raw.githubusercontent.com/Cocosg09/peremption/v1.3.2/installer-corbeille.sh | bash -s -- --desinstaller
 ```
 
 ## Licence

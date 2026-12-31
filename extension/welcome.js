@@ -1,6 +1,6 @@
 const $ = (id) => document.getElementById(id);
 // Version figée du script : ce que l'on installe ne change pas sans mise à jour de l'extension.
-const script = 'Cocosg09/peremption/v1.3.1/installer-corbeille.sh';
+const script = 'Cocosg09/peremption/v1.3.2/installer-corbeille.sh';
 const command = `curl -fsSL https://raw.githubusercontent.com/${script} | bash -s -- ${chrome.runtime.id}`;
 $('command').textContent = command;
 $('source').href = `https://github.com/${script.replace('peremption/', 'peremption/blob/')}`;

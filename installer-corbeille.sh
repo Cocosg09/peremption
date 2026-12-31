@@ -25,7 +25,7 @@ main() {
   # Le relais est une app compilée depuis relais/main.swift ; son empreinte est vérifiée.
   tmp="$(mktemp -d)"
   trap 'rm -rf "$tmp"' EXIT
-  curl -fsSL "${PEREMPTION_RELAIS_URL:-https://raw.githubusercontent.com/Cocosg09/peremption/v1.3.1/relais/Peremption.app.zip}" -o "$tmp/relais.zip"
+  curl -fsSL "${PEREMPTION_RELAIS_URL:-https://raw.githubusercontent.com/Cocosg09/peremption/v1.3.2/relais/Peremption.app.zip}" -o "$tmp/relais.zip"
   echo "5c302ae20e183af2e5a57318b090d46824ce29c6cbc532fdb7651532a6ecdda2  $tmp/relais.zip" | shasum -a 256 -c - >/dev/null || { echo "Relais téléchargé invalide." >&2; return 1; }
   ditto -x -k "$tmp/relais.zip" "$tmp"
   rm -rf "$app/Peremption.app"
