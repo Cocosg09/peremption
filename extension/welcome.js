@@ -1,6 +1,6 @@
 const $ = (id) => document.getElementById(id);
 // Version figée du script : ce que l'on installe ne change pas sans mise à jour de l'extension.
-const script = 'Cocosg09/peremption/v1.2.0/installer-corbeille.sh';
+const script = 'Cocosg09/peremption/v1.3.1/installer-corbeille.sh';
 const command = `curl -fsSL https://raw.githubusercontent.com/${script} | bash -s -- ${chrome.runtime.id}`;
 $('command').textContent = command;
 $('source').href = `https://github.com/${script.replace('peremption/', 'peremption/blob/')}`;
@@ -13,12 +13,15 @@ $('copy').onclick = async () => {
 
 $('check').onclick = async () => {
   try {
-    // Un chemin qui n'existe pas : le relais répond sans toucher à aucun fichier.
-    const res = await chrome.runtime.sendNativeMessage('ovh.corentinsg.corbeille', { path: '/peremption-verification' });
+    // Le relais teste l'accès à Téléchargements, sans toucher à aucun fichier.
+    // Au premier essai, macOS affiche sa demande d'autorisation : la réponse attend ce choix.
+    $('result').textContent = 'Vérification… Si macOS demande l\'accès à Téléchargements, cliquez sur Autoriser.';
+    const res = await chrome.runtime.sendNativeMessage('ovh.corentinsg.corbeille', { check: true });
     if (!res?.ok) throw new Error(res?.error);
     $('result').textContent = 'Tout est prêt : les fichiers expirés iront à la corbeille.';
-  } catch {
-    $('result').textContent = 'Le relais ne répond pas encore. Lancez la commande, puis réessayez.';
+  } catch (e) {
+    $('result').textContent = e.message.startsWith('macOS') ? e.message
+      : 'Le relais n\'est pas installé ou pas à jour. Lancez la commande, puis réessayez.';
   }
 };
 
